@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siyun Wang — Research Portfolio</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1b1b1b;
+    --muted: #6b6b6b;
+    --line: #e7e2da;
+    --accent: #1f3a33;      /* 深墨绿 */
+    --accent-2: #a97e50;    /* 铜金 */
+    --chip-bg: #f1ede5;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-md: 0 2px 4px rgba(0,0,0,0.04), 0 14px 30px rgba(0,0,0,0.08);
+    --serif: Georgia, "Times New Roman", "STSong", "Songti SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, #fdfcfa 0%, #faf8f5 45%, #f2eee7 100%);
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ================= SCROLL / PAGES ================= */
+  .page { display: block; min-height: auto; padding: 96px 0 8px; border-top: 1px solid var(--line); }
+  .page:first-of-type { border-top: none; padding-top: 120px; }
+  .page-inner { margin: 0 auto; width: 100%; max-width: 760px; padding: 0 32px 72px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .kicker {
+    display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--accent-2); font-weight: 700; margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -0.01em;
+    color: var(--ink); line-height: 1.15; margin-bottom: 24px;
+  }
+  p.lead { font-size: 18px; color: #3a3a3a; line-height: 1.75; }
+
+  /* ---------- Index / outline ---------- */
+  .idx-head { text-align: center; margin-bottom: 34px; }
+  .avatar {
+    width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 16px;
+    background: linear-gradient(135deg, #1f3a33, #a97e50);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: 1px;
+    box-shadow: var(--shadow-md);
+  }
+  .hd-name { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  .hd-role { font-size: 15.5px; color: var(--accent-2); font-weight: 600; letter-spacing: 0.02em; margin-top: 8px; }
+  .hd-meta { margin-top: 14px; font-size: 14.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: center; }
+  .hd-meta a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 17px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .hd-meta a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+  .hd-loc { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 700; font-size: 17px; }
+  .hd-loc svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
+
+  .outline { display: flex; flex-direction: column; text-align: left; align-items: flex-start; }
+  .ol-item {
+    display: flex; align-items: center; gap: 16px; width: calc(100% - 76px);
+    padding: 16px 20px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    border-radius: 12px; cursor: pointer; text-align: left;
+    font-family: var(--sans); font-size: 17.5px; color: var(--ink); line-height: 1.4;
+    box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s, border-color .2s, background .2s;
+    margin-bottom: 10px;
+  }
+  .ol-item:hover { box-shadow: var(--shadow-md); transform: translateX(5px); border-color: var(--accent-2); }
+  .ol-num { font-family: var(--serif); color: var(--accent-2); font-weight: 600; font-size: 15px; min-width: 24px; }
+  .ol-label { flex: 1; }
+  .ol-arrow { color: var(--accent-2); font-weight: 700; font-size: 18px; transition: transform .2s; }
+  .ol-item:hover .ol-arrow { transform: translateX(3px); }
+
+  .cover-note { margin-top: 26px; font-size: 14.5px; color: var(--muted); text-align: center; }
+
+  /* ---------- Publications ---------- */
+  .pub { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .pub:last-child { border-bottom: none; }
+  .pub .authors { font-size: 16px; color: var(--ink); }
+  .pub .authors b { font-weight: 700; }
+  .pub .src { font-size: 16px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+  .pub .src a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; font-weight: 500; }
+  .pub .src a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+  .pub .role { font-size: 14px; color: var(--accent-2); font-weight: 700; margin-top: 6px; letter-spacing: 0.02em; }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .skills { grid-template-columns: 1fr; } }
+  .skill-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s; }
+  .skill-box:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .skill-box h3 { font-size: 14.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .skill-box ul { list-style: none; }
+  .skill-box li { font-size: 16px; color: #3a3a3a; padding: 5px 0; padding-left: 22px; position: relative; }
+  .skill-box li::before { content: "→"; position: absolute; left: 0; color: var(--accent-2); font-weight: 700; }
+
+  /* ---------- Education ---------- */
+  .edu { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .edu:last-child { border-bottom: none; }
+  .edu .inst { font-family: var(--serif); font-weight: 600; font-size: 19px; }
+  .edu .deg { font-size: 15.5px; color: var(--muted); margin-top: 4px; }
+  .edu .yr { font-size: 15px; color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+
+  /* ---------- Presentations ---------- */
+  .pres { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .pres:last-child { border-bottom: none; }
+  .pres-num { flex: 0 0 34px; font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--accent-2); padding-top: 2px; line-height: 1.3; }
+  .pres-main { flex: 1; min-width: 0; }
+  .pres .ptitle { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.3; }
+  .pres .ploc { font-size: 15.5px; color: var(--muted); margin-top: 3px; }
+  .pres .yr { flex: 0 0 auto; font-size: 15px; color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+  .pres.placeholder .ptitle { color: #b3ac9f; font-style: italic; font-weight: 500; }
+  .pres.placeholder .pres-num { color: #d0c9bd; }
+  .pres.placeholder .ploc { color: #c4bdb0; }
+  .pres.placeholder { display: none; }
+
+  /* ---------- Memberships ---------- */
+  .mem-group { margin-bottom: 26px; }
+  .mem-group:last-child { margin-bottom: 0; }
+  .mem-group h3 { font-size: 14.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .mem-group ul { list-style: none; }
+  .mem-group li { font-size: 16px; color: #3a3a3a; padding: 5px 0; padding-left: 22px; position: relative; }
+  .mem-group li::before { content: "→"; position: absolute; left: 0; color: var(--accent-2); font-weight: 700; }
+  .mem-group li .sub { font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- Certificates (inline thumbnails) ---------- */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .cert-card .gal-img { height: 130px; padding: 6px; }
+  .cert-card .gal-cap { padding: 9px 11px 11px; }
+  .cert-card .gal-t { font-size: 13.5px; }
+  .cert-card .gal-s { font-size: 12px; }
+
+  /* ---------- Gallery ---------- */
+  .gal-group { margin-bottom: 34px; }
+  .gal-group:last-child { margin-bottom: 0; }
+  .gal-group h3 { font-size: 14.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .gal-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s; }
+  .gal-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .gal-card .gal-img { width: 100%; height: 220px; background: #f1ede5; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .gal-card img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  /* 组合卡片：海报正文 + 现场合影 */
+  .gal-combo .gal-img { padding: 8px; gap: 8px; }
+  .gal-combo .combo-poster { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .gal-combo .combo-fig { flex: 0 0 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .gal-combo .combo-fig img { height: 158px; width: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .gal-combo .combo-fig figcaption { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.3; }
+  .gal-cap { padding: 12px 14px 14px; }
+  .gal-t { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .gal-s { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(14, 18, 16, 0.92); display: none; align-items: center; justify-content: center; padding: 44px 24px 76px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 6px; box-shadow: 0 12px 48px rgba(0,0,0,0.55); }
+  .lb-cap { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #eee; font-size: 15px; text-align: center; max-width: 82%; line-height: 1.5; }
+  .lb-close { position: absolute; top: 16px; right: 22px; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; font-weight: 300; }
+
+  /* ---------- Abstract (accordion) ---------- */
+  .abs-authors { font-size: 14.5px; color: #333; margin-top: 10px; line-height: 1.55; }
+  .abs-affil { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+
+  /* ---------- Talk accordion (dropdown) ---------- */
+  .talk-acc { border-bottom: 1px solid var(--line); }
+  .talk-acc summary { list-style: none; cursor: pointer; }
+  .talk-acc summary::-webkit-details-marker { display: none; }
+  .talk-acc summary .pres { border-bottom: none; }
+  .acc-caret { display: inline-block; margin-left: 8px; color: var(--accent-2); font-weight: 700; transition: transform .2s; }
+  .talk-acc[open] .acc-caret { transform: rotate(180deg); }
+  .talk-acc[open] summary .pres .ptitle { color: var(--accent); }
+  .acc-body { padding: 2px 0 22px 0; }
+  .acc-body .abs-authors { margin-top: 4px; }
+  .acc-body h4 { font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 16px; margin-bottom: 6px; font-weight: 700; }
+  .acc-body p { font-size: 14.5px; color: #333; line-height: 1.65; margin-bottom: 6px; }
+
+  /* ---------- Poster card abstract dropdown ---------- */
+  .poster-acc { border-top: 1px solid var(--line); background: #fbf9f6; }
+  .poster-acc summary {
+    list-style: none; cursor: pointer; padding: 10px 14px;
+    font-size: 13.5px; font-weight: 700; color: var(--accent-2);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .poster-acc summary::-webkit-details-marker { display: none; }
+  .poster-acc .acc-caret { display: inline-block; font-size: 12px; transition: transform .2s; }
+  .poster-acc[open] .acc-caret { transform: rotate(180deg); }
+  .poster-acc[open] summary { color: var(--accent); }
+  .poster-acc .acc-body { padding: 0 14px 16px; }
+  .poster-acc .acc-body h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-top: 14px; margin-bottom: 5px; font-weight: 700; }
+  .poster-acc .acc-body p { font-size: 13.5px; color: #333; line-height: 1.6; margin-bottom: 5px; }
+  .poster-acc .acc-body .abs-authors { margin-top: 2px; }
+  .acc-pending { font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+  /* ================= NAVIGATION ================= */
+  .brand {
+    position: fixed; top: 18px; left: 22px; z-index: 60; cursor: pointer;
+    font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--accent);
+    background: rgba(255,255,255,0.72); padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); backdrop-filter: blur(8px); transition: background .2s;
+  }
+  .brand:hover { background: rgba(255,255,255,0.95); }
+  .visit-count {
+    position: fixed; bottom: 18px; right: 22px; z-index: 60;
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.72); padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); backdrop-filter: blur(8px);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .visit-dot { width: 7px; height: 7px; border-radius: 50%; background: #34c759; flex-shrink: 0; }
+  .visit-img { height: 16px; }
+  .nav-btn { display: none; }
+  .navbar { display: none; }
+
+  @media (max-width: 720px) {
+    .page-inner { padding: 0 24px 56px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= INDEX / OUTLINE ================= -->
+  <section class="page" id="contents">
+    <div class="page-inner">
+      <div class="idx-head">
+        <div class="avatar">SW</div>
+        <div class="hd-name">Siyun Wang</div>
+        <div class="hd-role">Biomedical Researcher · PhD Applicant — Cancer Immunology &amp; Epigenetics</div>
+        <div class="hd-meta">
+          <span class="hd-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Vancouver, Canada</span> &nbsp;·&nbsp;
+          <span class="hd-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:siyunw365@outlook.com">siyunw365@outlook.com</a></span> &nbsp;·&nbsp;
+          <span><a href="https://orcid.org/0000-0003-2405-6407" target="_blank">ORCID</a></span> &nbsp;·&nbsp;
+          <span><a href="https://github.com/siyunw" target="_blank">GitHub</a></span> &nbsp;·&nbsp;
+          <span><a href="https://scholar.google.com/citations?user=opUX3UIAAAAJ&amp;hl=en" target="_blank">Google Scholar</a></span>
+        </div>
+      </div>
+
+      <div class="outline">
+        <button class="ol-item" data-target="about"><span class="ol-num">01</span><span class="ol-label">About</span><span class="ol-arrow">→</span></button>
+        <button class="ol-item" data-target="publications"><span class="ol-num">02</span><span class="ol-label">Publications</span><span class="ol-arrow">→</span></button>
+        <button class="ol-item" data-target="abstracts"><span class="ol-num">03</span><span class="ol-label">Abstracts</span><span class="ol-arrow">→</span></button>
+        <button class="ol-item" data-target="skills"><span class="ol-num">04</span><span class="ol-label">Skills</span><span class="ol-arrow">→</span></button>
+        <button class="ol-item" data-target="education"><span class="ol-num">05</span><span class="ol-label">Education</span><span class="ol-arrow">→</span></button>
+        <button class="ol-item" data-target="service"><span class="ol-num">06</span><span class="ol-label">Membership &amp; Certificates</span><span class="ol-arrow">→</span></button>
+      </div>
+
+      <div class="cover-note">Siyun Wang · Research Portfolio · Updated Dec 2026</div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="page" id="about">
+    <div class="page-inner">
+      <span class="kicker">About me</span>
+      <h2>About</h2>
+      <p class="lead">
+        I study how <b>chromatin remodeling</b> and <b>epigenetic regulation</b> shape gene expression in
+        <b>cancer</b> and the <b>immune system</b>, integrating wet-lab genomics with computational analysis.
+        My work focuses on the <b>SWI/SNF (BAF) complex and SMARCB1</b>; <b>PRC2/EZH2</b> polycomb biology; and
+        <b>CRISPR-Cas9 gene editing of NSD1 and NSD2</b>. I use <b>ATAC-seq, ChIP-seq, scATAC-seq</b>, and
+        multi-omics integration to link chromatin state to cellular function.
+      </p>
+      <p class="lead">
+        I am seeking <b>PhD openings</b> in <b>cancer epigenetics</b>, <b>chromatin biology</b>, and
+        <b>cancer immunology</b>. My interests include BAF complexes, synthetic biology, artificial
+        intelligence, engineering T cells for cancer immunotherapy, and translating chromatin and
+        gene-regulatory insights into next-generation cell therapies.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section class="page" id="publications">
+    <div class="page-inner">
+      <span class="kicker">Selected work</span>
+      <h2>Publications</h2>
+      <div class="pub">
+        <div class="authors"><b>S. Wang</b>, Y. Zhang</div>
+        <div class="src"><a href="https://doi.org/10.2174/0113892002528483260909115455" target="_blank">Pharmacokinetics, Metabolism, Disposition, and Neuropharmacological Mechanisms of Jujuboside A: A Review</a>, <i>Current Drug Metabolism</i> 2026</div>
+        <div class="role">First author · review</div>
+      </div>
+      <div class="pub">
+        <div class="authors"><b>S. Wang</b></div>
+        <div class="src"><a href="https://go.exlibris.link/byl4HnlL" target="_blank">Characterization of NSD1 and NSD2 in Malignant Rhabdoid Tumor</a>, <i>M.Sc. Thesis, University of British Columbia</i> 2024</div>
+        <div class="role">Thesis · SMARCB1-deficient malignant rhabdoid tumor</div>
+      </div>
+      <div class="pub">
+        <div class="authors">B. A. Nacev, K. B. Jones, A. M. Intlekofer, J. S. E. Yu, C. D. Allis, W. D. Tap, M. Ladanyi, T. O. Nielsen</div>
+        <div class="src"><a href="https://www.nature.com/articles/s41568-020-0288-4" target="_blank">The epigenomics of sarcoma</a>, <i>Nature Reviews Cancer</i> 2020, 20, 608–623</div>
+        <div class="role">Acknowledgement · L. Wang (assistance in figure preparation)</div>
+      </div>
+      <div class="pub">
+        <div class="authors">L.-A. Fournier, F. Kalantari, J. P. Wells, J. S. Lee, G. Trigo-Gonzalez, M. M. Moksa, T. Smith, J. White, A. Shanks, <b>S. L. Wang</b>, E. Su, Y. Wang, D. G. Huntsman, M. Hirst, P. C. Stirling</div>
+        <div class="src"><a href="https://doi.org/10.3390/cancers16172949" target="_blank">Genome-Wide CRISPR Screen Identifies KEAP1 Perturbation as a Vulnerability of ARID1A-Deficient Cells</a>, <i>Cancers</i> 2024, 16(17), 2949</div>
+        <div class="role">Co-author · SWI/SNF (ARID1A) functional genomics</div>
+      </div>
+      <div class="pub">
+        <div class="authors"><b>S. (Linda) Wang</b>, I. M. Hafez, J. Wang, M. Ashtari, D. P. Tieleman, P. R. Cullis, J. L. Thewalt</div>
+        <div class="src"><a href="https://doi.org/10.1016/j.bpj.2013.11.3875" target="_blank">Optimizing Drug Release: Bilayer to Inverted Hexagonal Phase Transition of Cationic XTC2 and Anionic DSPS Lipid System is Influenced by pH, Temperature, and Salt Concentration</a>, <i>Biophysical Journal</i> 2014</div>
+        <div class="role">First author</div>
+      </div>
+      <div class="pub">
+        <div class="authors">M. Ashtari, D. Tieleman, <b>S. (Linda) Wang</b>, J. Thewalt, P. R. Cullis</div>
+        <div class="src">Modeling of the Interaction between Cationic Lipid DLin-KC2-DMA (XTC2) and Anionic Lipid Distearoylphosphatidylserine (DSPS), <i>Biophysical Journal</i> 2014, 106(2), 700A–701A</div>
+        <div class="role">Conference abstract · co-author</div>
+      </div>
+      <div class="pub">
+        <div class="authors"><b>S. L. Wang</b></div>
+        <div class="src"><a href="https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/15257/etd8186_SWang.pdf" target="_blank">Optimizing Drug Delivery: Characterization of DLin-KC2-DMA/Distearoylphosphatidylserine by 31P and 2H NMR Spectroscopy</a>, <i>M.Sc. Thesis, Simon Fraser University</i> 2013</div>
+        <div class="role">Thesis</div>
+      </div>
+      <div class="pub">
+        <div class="authors">F. M. V. Leavens, C. D. M. Churchill, <b>S. Wang</b>, S. D. Wetmore</div>
+        <div class="src"><a href="https://doi.org/10.1021/jp205424z" target="_blank">Evaluating How Discrete Water Molecules Affect Protein–DNA π–π and π+–π Stacking and T-Shaped Interactions: The Case of Histidine-Adenine Dimers</a>, <i>J. Phys. Chem. B</i> 2011, 115(37), 10990–11003</div>
+        <div class="role">Third author</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRESENTATIONS ================= -->
+  <section class="page" id="abstracts">
+    <div class="page-inner">
+      <span class="kicker">Talks &amp; posters</span>
+      <h2>Abstracts</h2>
+      <div class="gal-group">
+        <h3>Poster Presentations</h3>
+        <div class="gal-grid">
+          <div class="gal-card" data-img="gallery/poster-2024-msl.jpg" data-cap="Characterization of NSD1 and NSD2 to study the role of H3K36me2 in malignant rhabdoid tumor · MSL Research Day · 2024">
+            <div class="gal-img"><img src="gallery/poster-2024-msl.jpg" alt="Poster 2024 MSL Research Day"></div>
+            <div class="gal-cap">
+              <div class="gal-t">Characterization of NSD1 and NSD2 to study the role of H3K36me2 in malignant rhabdoid tumor</div>
+              <div class="gal-s">MSL Research Day, University of British Columbia · 2024</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <p class="acc-pending">Abstract to be added.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card" data-img="gallery/poster-2019-banff.jpg" data-cap="Restoration of BAF complex members regulates the enhancer landscape in malignant rhabdoid tumor and ovarian cancer · Banff, AB · 2019">
+            <div class="gal-img"><img src="gallery/poster-2019-banff.jpg" alt="Poster 2019 Banff"></div>
+            <div class="gal-cap">
+              <div class="gal-t">Restoration of BAF complex members regulates enhancer landscape in MRT and ovarian cancer</div>
+              <div class="gal-s">Banff, AB, Canada · 2019</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <p class="acc-pending">Abstract to be added.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card" data-img="gallery/poster-2018-bcsummit-presenting.jpg" data-cap="BAF complex mutations dysregulate enhancer landscapes in malignant rhabdoid tumor and ovarian clear cell carcinoma · BC Cancer Summit (BC Node Research Day) · Vancouver, BC · 2018">
+            <div class="gal-img"><img src="gallery/poster-2018-bcsummit-presenting.jpg" alt="Presenting poster at BC Cancer Summit 2018"></div>
+            <div class="gal-cap">
+              <div class="gal-t">BAF complex mutations dysregulate enhancer landscapes in MRT and OCCC</div>
+              <div class="gal-s">BC Cancer Summit (BC Node Research Day) · Vancouver, BC · 2018</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">Siyun (Linda) Wang<sup>1</sup>, Yemin Wang<sup>2</sup>, Alireza Lorzadeh<sup>1</sup>, Michelle Moksa<sup>1</sup>, Annaick Carles<sup>1</sup>, Alireza Moussavi<sup>3</sup>, Misha Bilenky<sup>3</sup>, David Huntsman<sup>2</sup>, Martin Hirst<sup>1,3</sup></div>
+                <div class="abs-affil"><sup>1</sup>Department of Microbiology and Immunology, Michael Smith Laboratories, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>2</sup>Department of Pathology and Laboratory Medicine, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>3</sup>Canada's Michael Smith Genome Sciences Centre, BC Cancer, Vancouver, BC, Canada</div>
+                <div class="abs-affil">TFRI Project Title: The Terry Fox New Frontiers Program Project Grant in New Vistas on Cancer Biology and Treatment: Conceptual Advancements from the Forme Fruste Project &nbsp;·&nbsp; Project Leader: David George Huntsman</div>
+                <h4>Background</h4>
+                <p>Genetic mutations to members of the mSWI/SNF (BAF) complex are recurrent events in cancer and are thought to contribute to carcinogenesis. Cancer subtypes show remarkable specificity to BAF subunit loss (e.g. SMARCB1 in malignant rhabdoid tumour, MRT; ARID1A in ovarian clear cell carcinoma, OCCC). BAF complexes play important roles in transcriptional regulation, but the drivers of selection for specific subunit disruption in cancer subtypes is currently unknown.</p>
+                <h4>Methods</h4>
+                <p>To investigate the role of SMARCB1 and ARID1A in MRT and OCCC, we performed ATAC-seq, native ChIP-seq (H3K4me3, H3K4me1, H3K27ac, H3K27me3, H3K36me3, H3K9me3) for histone modification and RNA-seq on MRT and OCCC isogenic cell line models: the MRT cell line G401 engineered to re-express SMARCB1 (G401-B1), and an OCCC line engineered with a biallelic loss of ARID1A (AC14).</p>
+                <h4>Results</h4>
+                <p>In our MRT model we identified 3269 and 2398 open chromatin regions in the presence and absence of SMARCB1 respectively, of which 1624 (49.7%) were found only in the presence of SMARCB1. Moreover, we identified an increase in the number of active enhancers, as defined by the presence of H3K27ac and H3K4me1, in the presence of SMARCB1. FOXO1 is the most significantly enriched binding element in the SMARCB1-specific enhancers, and gene enrichment analysis of transcripts up-regulated in G401-B1 cells compared with G401 showed enrichment in genes implicated in cell morphogenesis and differentiation.</p>
+                <p>In contrast, loss of ARID1A did not result in a global change of chromatin accessibility, with equivalent gains and losses of open chromatin regions observed in the presence and absence of ARID1A. Instead, ARID1A loss altered chromatin accessibility in a context-specific manner, largely at active enhancers (H3K27ac-marked) but not primed enhancers (H3K4me1-marked). ARID1A loss was also associated with a decrease in the number of super-enhancers, and motif analysis of ARID1A-dependent super-enhancers revealed enrichments for ATF3, AP-1, BATF and Jun-AP1 motifs, as well as tissue-specific transcription factors such as RUNX, MafK and Bach2.</p>
+                <h4>Conclusion</h4>
+                <p>Our analysis revealed that SMARCB1 and ARID1A loss is associated with subunit-specific genome-wide chromatin dysfunction leading to distinct enhancer alterations and differential gene expression.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card gal-combo" data-img="gallery/poster-2018-esterel.jpg" data-cap="BAF complex mutations dysregulate enhancer landscapes in malignant rhabdoid tumor and ovarian clear cell carcinoma · Esterel, QC · 2018">
+            <div class="gal-img">
+              <div class="combo-poster"><img src="gallery/poster-2018-esterel.jpg" alt="Poster 2018 Esterel"></div>
+              <figure class="combo-fig">
+                <img src="gallery/poster-2018-esterel-presenting.jpg" alt="Oral presentation at Esterel" data-img="gallery/poster-2018-esterel-presenting.jpg" data-cap="Oral presentation · Esterel, Quebec, Canada · 2018">
+                <figcaption>Oral presentation</figcaption>
+              </figure>
+            </div>
+            <div class="gal-cap">
+              <div class="gal-t">BAF complex mutations dysregulate enhancer landscapes in MRT and OCCC</div>
+              <div class="gal-s">Esterel, Quebec, Canada · 2018</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">Siyun (Linda) Wang<sup>1</sup>, Yemin Wang<sup>2</sup>, Alireza Lorzadeh<sup>1</sup>, Michelle Moksa<sup>1</sup>, Annaick Carles<sup>1</sup>, Alireza Moussavi<sup>3</sup>, Misha Bilenky<sup>3</sup>, David Huntsman<sup>2</sup>, Martin Hirst<sup>1,3</sup></div>
+                <div class="abs-affil"><sup>1</sup>Department of Microbiology and Immunology, Michael Smith Laboratories, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>2</sup>Department of Pathology and Laboratory Medicine, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>3</sup>Canada's Michael Smith Genome Sciences Centre, BC Cancer, Vancouver, BC, Canada</div>
+                <h4>Background</h4>
+                <p>Genetic mutations to members of the mSWI/SNF (BAF) complex are recurrent events in cancer and are thought to contribute to carcinogenesis. Cancer subtypes show remarkable specificity to BAF subunit loss (e.g. SMARCB1 in malignant rhabdoid tumour, MRT; ARID1A in ovarian clear cell carcinoma, OCCC; SMARCA4 in small cell carcinoma of the ovary, hypercalcemic type, SCCOHT). BAF complexes play important roles in transcriptional regulation, but the drivers of selection for specific subunit disruption in cancer subtypes is currently unknown.</p>
+                <h4>Methods</h4>
+                <p>To investigate the role of SMARCB1 and ARID1A in MRT and OCCC, we performed ATAC-seq, native ChIP-seq (H3K4me3, H3K4me1, H3K27ac, H3K27me3, H3K36me3, H3K9me3) for histone modification, whole-genome bisulfite and RNA-seq on MRT and OCCC isogenic cell line models: the MRT cell line G401 engineered to re-express SMARCB1 (G401-B1), and an OCCC line engineered with a biallelic loss of ARID1A (AC14).</p>
+                <h4>Results</h4>
+                <p>In our MRT model we identified 3269 and 2398 open chromatin regions in the presence and absence of SMARCB1 respectively, of which 1624 (49.7%) were found only in the presence of SMARCB1. Moreover, we identified an increase in the number of active enhancers, as defined by the presence of H3K27ac and H3K4me1, in the presence of SMARCB1. We observed CpGs within G401 unique enhancers to be hypomethylated, whereas G401-B1 unique enhancers were hypermethylated. Lhx2, ERRA, FOXO1 and SMAD3 are the most significantly enriched binding elements in the SMARCB1-specific enhancers, and gene enrichment analysis of transcripts up-regulated in G401-B1 cells compared with G401 showed enrichment in genes implicated in cell morphogenesis and differentiation.</p>
+                <p>In contrast, loss of ARID1A did not result in a global change of chromatin accessibility, with equivalent gains and losses of open chromatin regions observed in the presence and absence of ARID1A. Instead, ARID1A loss altered chromatin accessibility in a context-specific manner, largely at active enhancers (H3K27ac-marked) but not primed enhancers (H3K4me1-marked). ARID1A loss was also associated with a decrease in the number of super-enhancers, and motif analysis of ARID1A-dependent super-enhancers revealed enrichments for ATF3, AP-1, BATF and Jun-AP1 motifs, as well as tissue-specific transcription factors such as RUNX, MafK and Bach2.</p>
+                <h4>Conclusion</h4>
+                <p>Our analysis revealed that SMARCB1 and ARID1A loss is associated with subunit-specific genome-wide chromatin dysfunction leading to distinct enhancer alterations and differential gene expression.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card" data-img="gallery/poster-2017-whistler.jpg" data-cap="Consequence of SWI/SNF complex members dysregulation in MRT and OCCC · Whistler, BC · 2017">
+            <div class="gal-img"><img src="gallery/poster-2017-whistler.jpg" alt="Poster 2017 Whistler"></div>
+            <div class="gal-cap">
+              <div class="gal-t">Consequence of SWI/SNF complex members dysregulation in MRT and OCCC</div>
+              <div class="gal-s">Whistler, BC, Canada · 2017</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <p class="acc-pending">Abstract to be added.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card gal-combo" data-img="gallery/poster-2014-sf-biophysics.jpg" data-cap="Optimizing Drug Release: Bilayer to Inverted Hexagonal Phase Transition of Cationic XTC2 and Anionic DSPS Lipid System · Biophysical Society 58th Annual Meeting · San Francisco, CA · 2014">
+            <div class="gal-img">
+              <div class="combo-poster"><img src="gallery/poster-2014-sf-biophysics.jpg" alt="Poster 2014 San Francisco Biophysics"></div>
+              <figure class="combo-fig">
+                <img src="gallery/poster-2014-sf-presenting.jpg" alt="Presenting at Biophysical Society 58th Annual Meeting" data-img="gallery/poster-2014-sf-presenting.jpg" data-cap="Presenting at the Biophysical Society 58th Annual Meeting · San Francisco, CA · 2014">
+                <figcaption>Presenting at the meeting</figcaption>
+              </figure>
+            </div>
+            <div class="gal-cap">
+              <div class="gal-t">Optimizing drug release: bilayer-to-hexagonal phase transition of XTC2/DSPS lipid system</div>
+              <div class="gal-s">Biophysical Society 58th Annual Meeting · San Francisco, CA · 2014</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">S. (Linda) Wang, I. M. Hafez, J. Wang, M. Ashtari, D. P. Tieleman, P. R. Cullis, J. L. Thewalt</div>
+                <div class="abs-affil">Department of Molecular Biology and Biochemistry, Simon Fraser University; Department of Biochemistry and Molecular Biology, UBC; Department of Biological Sciences, University of Calgary</div>
+                <h4>Abstract</h4>
+                <p>The effectiveness of a macromolecular drug delivered in lipid nanoparticles (LNP) depends upon the biophysical properties of the delivery vehicle. Recent research has shown that the design of the cationic lipid component of LNPs improves the intracellular delivery of therapeutic siRNA. Even in these optimized LNPs, only 1% of the siRNA taken up by the cell via endocytosis is actually released into the cell cytosol. We proposed a mechanism of endosome disruption that relies on the formation of non-bilayer phases in the presence of anionic endosomal lipid and synthetic cationic lipids. A model system using prototypical anionic lipid 1,2-distearoyl(d70)-sn-glycero-3-[phospho-L-serine] (DSPS-d70) in 1:1 molar ratio to the cationic lipid DLin-KC2-DMA (XTC2) (pKa~6.7) was characterized by 2H and 31P NMR spectroscopy. Through spectral analysis, we determined that at physiological pH (~8.4) the XTC2/DSPS system exhibits a stable gel phase for temperatures below 45°C while an isotropic signal emerges at higher temperatures — no inverted hexagonal (HII) phase is observed. At low pH (~4.75), the XTC2/DSPS system is principally in a bilayer gel phase at low temperatures with a non-bilayer HII phase predominating at higher temperatures. The transition from gel to HII phase is dependent on salt concentration and is most evident in the range of 15-25°C for 0.25M [Na+], 20-30°C for 0.5M [Na+] and 35-45°C for 1M [Na+]. Through depaking the spectra, order parameter profiles SCD have been obtained and compared for DSPS-d70 chains in bilayer and HII phases. These will be useful for computational simulation and eventually to design in vivo animal model experiments.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card" data-img="gallery/poster-2013-usra.jpg" data-cap="2H NMR Study of Functional Lipids in Membrane Structure for Therapeutic Drug Delivery · USRA, SFU · 2014">
+            <div class="gal-img"><img src="gallery/poster-2013-usra.jpg" alt="Poster 2013 USRA"></div>
+            <div class="gal-cap">
+              <div class="gal-t">2H NMR Study of Functional Lipids in Membrane Structure for Therapeutic Drug Delivery</div>
+              <div class="gal-s">USRA Poster Presentation · Simon Fraser University · Feb 2014</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">Jason Wang, Siyun (Linda) Wang, Ismail Hafez, Pieter Cullis, Peter Tieleman, Drew Bennett, Mohammad Ashtari, Jenifer Thewalt*</div>
+                <div class="abs-affil">Department of Physics, Simon Fraser University; Department of Molecular Biology and Biochemistry, Simon Fraser University</div>
+                <h4>Abstract</h4>
+                <p>The effectiveness of a pharmaceutical drug is largely dependent upon the biochemical and biophysical properties of its delivery vehicle. An emerging and promising therapeutic drug is the usage of small interfering RNA (siRNA) in the RNA interfering pathway; however, the delivery vehicle for siRNA must overcome the organism's immune system and environment while also having a controlled release mechanism. Recent research has offered improved drug efficacy with the development of the lipid nanoparticle (LNP) delivery system but only a mere 1% of the therapeutic siRNA reaches its intracellular destination. In order to improve this LNP delivery system a better understanding of the delivery mechanism and the biophysical and biochemical properties of the cationic lipid need to be investigated.</p>
+                <p>Our current study focuses on the cationic lipid DLin-KC2-DMA (XTC2) with a pKa ~ 6.8 in a model membrane with the anionic lipid 1, 2-distearoyl-(d70)-sn-glycero-3-phosphor-L-serine (DSPS-d70). The characterization of the XTC2/DSPS-d70 system is investigated via 2H and 31P NMR spectroscopy. Through spectra analysis, it is determined that at low temperatures the XTC2/DSPS system is principally in a stable bilayer gel (Lβ) phase while a non-bilayer, inverted hexagonal (HII) phase is predominant at higher temperatures, and this transition temperature is shown to be dependent upon pH and Na+ salt concentration. Notably, at physiological pH (~ 7.4) the XTC2/DSPS system exhibits a stable gel phase for temperatures below 45°C before exhibiting isotropic behavior. At lower pH, a transition from gel to hexagonal II phase is observed to be between 15-25°C for 0.25M Na+ salt and at 25-35°C for 1M Na+ salt. Current computer simulations have investigated the lipid composition effect on the order parameter, SCD, to determine the lipid phase under specific hypothetical conditions. Future directions include investigating the phase behavior at 2M Na+ salt concentrations and in more acidic conditions.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card gal-combo" data-img="gallery/poster-2013-frontier.jpg" data-cap="2-H NMR study of functional lipids in membrane structure for therapeutic drug delivery · UBC Earth Science Building · 2013">
+            <div class="gal-img">
+              <div class="combo-poster"><img src="gallery/poster-2013-frontier.jpg" alt="Poster 2013 Frontier"></div>
+              <figure class="combo-fig">
+                <img src="gallery/poster-2013-ubc.jpg" alt="Presenting at UBC Earth Science Building" data-img="gallery/poster-2013-ubc.jpg" data-cap="Presenting the poster · UBC Earth Science Building · 2013">
+                <figcaption>Presenting the poster</figcaption>
+              </figure>
+            </div>
+            <div class="gal-cap">
+              <div class="gal-t">2-H NMR study of functional lipids in membrane structure for therapeutic drug delivery</div>
+              <div class="gal-s">UBC Earth Science Building · 2013</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">Siyun (Linda) Wang, Ismail Hafez, Pieter Cullis, Peter Tieleman, Drew Bennett, Mohammad Ashtari, Jenifer Thewalt*</div>
+                <div class="abs-affil">Department of Molecular Biology and Biochemistry, Simon Fraser University; Department of Biochemistry and Molecular Biology, UBC; Department of Biological Sciences, University of Calgary</div>
+                <h4>Abstract</h4>
+                <p>Cell membranes have been traditionally characterized as liquid crystalline bilayers. They help regulate permeability, serving as effective barriers to extracellular environment and impediments to drug delivery used in gene therapy and anti-cancer treatment. Recently developed lipid nanoparticles (LNPs) made of lipids complexed with small interfering RNA (siRNA) are promising in terms of transporting siRNA across the cell membrane. The LNPs shield and deliver the negatively charged siRNA into the cells via endocytosis.</p>
+                <p>In order to improve our understanding of LNP association with endosomal membranes, we study the phase behavior of the anionic lipid phosphatidylserine (PS) in model membranes. The effects of temperature and pH on the bilayer to hexagonal phase transition are studied using chain-perdeuterated PS. Structural and motional information is obtained by measuring the 2-H NMR spectral width and lineshape. These measurements will be used for computational LNP simulations and for the design of in vivo animal model experiments.</p>
+              </div>
+            </details>
+          </div>
+          <div class="gal-card" data-img="gallery/poster-2010-lethbridge.jpg" data-cap="Solid-state deuterium NMR study into colloidal suspension of MFT from Athabasca oil sands · University of Lethbridge · 2010">
+            <div class="gal-img"><img src="gallery/poster-2010-lethbridge.jpg" alt="Poster 2010 Lethbridge"></div>
+            <div class="gal-cap">
+              <div class="gal-t">Solid-state deuterium NMR study into colloidal suspension of MFT from Athabasca oil sands</div>
+              <div class="gal-s">University of Lethbridge · 2010</div>
+            </div>
+            <details class="poster-acc">
+              <summary><span class="acc-caret">▾</span> View Abstract</summary>
+              <div class="acc-body">
+                <div class="abs-authors">Siyun (Linda) Wang, Alex Borisov, Paul Hazendonk*, R.J. Mikula, B. Demko</div>
+                <div class="abs-affil">Department of Chemistry and Biochemistry, University of Lethbridge, Lethbridge, Alberta, Canada</div>
+                <h4>Background</h4>
+                <p>The Athabasca's oil sands are an ever growing contributor to the world oil supply from the second-largest proven oil reserve next to Saudi Arabia. During the oil extraction process, tailings (a mixture of about 40% water, fine silts, left-over bitumen, salts and soluble organic compounds) are produced. By law, the Alberta government is requiring that these ponds must be reclaimed before the land can be reused.</p>
+                <p>The particles in mature fine tailings (MFT) are on average smaller than 40 μm in diameter and remain suspended in solution indefinitely. The nature of stability of these colloids is not well understood; however, they are known to remain stable for decades. Research methodologies into the chemistry of these colloids need to be advanced in order to develop effective reclamation methods.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+      <div class="pres">
+        <div class="pres-num">01</div>
+        <div class="pres-main">
+          <div class="ptitle">Characterization of NSD1 and NSD2 to study the role of H3K36me2 in malignant rhabdoid tumor</div>
+          <div class="ploc">MSL Research Day, University of British Columbia</div>
+        </div>
+        <div class="yr">2024</div>
+      </div>
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">02</div>
+            <div class="pres-main">
+              <div class="ptitle">SMARCB1 loss is associated with compartment switching and sensitivity to NSD1/2 inhibition<span class="acc-caret">▾</span></div>
+              <div class="ploc">Martin Hirst · AGBT General Meeting, Orlando, FL, USA · June 2022</div>
+            </div>
+            <div class="yr">2022</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Martin Hirst</div>
+          <div class="abs-affil">Canada's Michael Smith Genome Sciences Centre, BC Cancer &amp; Department of Microbiology and Immunology, University of British Columbia, Vancouver, BC, Canada</div>
+          <h4>Related talk</h4>
+          <p>Oral presentation delivered by Martin Hirst (Plenary Session: Genetics I) at the Advances in Genome Biology and Technology (AGBT) 2022 General Meeting. This talk reports SMARCB1-loss-associated chromatin compartment switching and the resulting sensitivity to NSD1/2 inhibition — the same SMARCB1 / H3K36me2 axis that my own MRT research investigates, and Martin Hirst is a co-author on my abstracts.</p>
+        </div>
+      </details>
+      <div class="pres">
+        <div class="pres-num">03</div>
+        <div class="pres-main">
+          <div class="ptitle">Restoration of BAF complex members regulates enhancer landscape in MRT and ovarian cancer</div>
+          <div class="ploc">Banff, AB, Canada</div>
+        </div>
+        <div class="yr">2019</div>
+      </div>
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">04</div>
+            <div class="pres-main">
+              <div class="ptitle">Characterization of enhancers and open chromatin regions in small cell carcinoma of the ovary hypercalcaemic type (SCCOHT)<span class="acc-caret">▾</span></div>
+              <div class="ploc">Joint Annual Meeting on Epigenetics (IHEC &amp; CEEHRC), Banff, AB, Canada · 2019</div>
+            </div>
+            <div class="yr">2019</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Edmund Su<sup>1</sup>, Yemin Wang<sup>2</sup>, Michelle Moksa<sup>1</sup>, Marcus Wong<sup>1</sup>, Qi Cao<sup>1</sup>, Linda Wang<sup>1</sup>, Lan Tao<sup>2</sup>, Annaick Carles<sup>1</sup>, David Huntsman<sup>2</sup>, Bernard Weissman<sup>4</sup>, Martin Hirst<sup>1,3</sup></div>
+          <div class="abs-affil"><sup>1</sup>Department of Microbiology and Immunology, Michael Smith Laboratories, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>2</sup>Department of Pathology and Laboratory Medicine, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>3</sup>Canada's Michael Smith Genome Sciences Centre, BC Cancer, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>4</sup>Department of Pathology and Lab Medicine, Pediatrics, UNC-Chapel Hill, North Carolina, United States</div>
+          <h4>Background</h4>
+          <p>Mutations to subunits of mBAF, a chromatin remodelling complex, can be a sole recurrent genetic feature in rare cancer subtypes. Small cell carcinoma of the ovary, hypercalcaemic type (SCCOHT) is one such example characterized by a loss of the catalytic subunit of the BAF complex, SMARCA4. Based on the previously reported role of BAF in the establishment and maintenance of active enhancer states, we hypothesize that the loss of SMARCA4 in SCCOHT leads to a pathogenic enhancer state which drives tumour initiation.</p>
+          <h4>Methods</h4>
+          <p>Four primary SCCOHT tumour specimens, confirmed to be both SMARCA4 and SMARCA2 negative via immunohistochemistry, were subjected to reference epigenomic profiling following IHEC standards. The human ovarian granulosa tumour cell line COV434 was engineered to express SMARCA4 (COV434-S4) in response to doxycycline treatment. RNA-seq and ChIP-seq (H3K27me3, H3K27ac, H3K4me3, and H3K4me1) were performed following DOX treatment of COV434-S4 and a matched non-Dox-treated control in triplicate. These data were complemented with previously published RNA-seq and ChIP-seq datasets generated for the SCCOHT cell line BIN-67.</p>
+          <h4>Results</h4>
+          <p>While SMARCA4 loss was attributed to mutations, SMARCA2 loss was due to H3K27me3-mediated promoter silencing in both COV434 and in the context of primary SCCOHT tumours. Surprisingly, SMARCA4 re-induction resulted in few H3K27me3 alterations globally (&lt;10 regions). In contrast, large alterations in H3K27ac were observed, with a strong directional increase in the total number of marked regions (5197 gained) and those with increased signal (7421) in both genic and intergenic sites. A strong directional increase in expression was also observed, with 1074 upregulated genes and 3 downregulated genes (FC&gt;2 and p-val&lt;0.05) following SMARCA4 induction. Increased enhancer states were supported by increased H3K27ac and/or increased H3K4me1 in pre-existing active enhancers (AEs: 3297) and de novo H3K27ac in pre-existing primed (H3K4me1-marked) regions (Primed to Active/PtAs: 4693). In addition, 16,938 open chromatin regions (OCRs) showed increased signal following re-induction, of which 2747 were in PtA regions.</p>
+        </div>
+      </details>
+      <div class="pres">
+        <div class="pres-num">05</div>
+        <div class="pres-main">
+          <div class="ptitle">BAF complex mutations dysregulate enhancer landscapes in MRT and OCCC</div>
+          <div class="ploc">BC Cancer Summit (BC Node Research Day), Vancouver, BC, Canada</div>
+        </div>
+        <div class="yr">2018</div>
+      </div>
+      <div class="pres">
+        <div class="pres-num">06</div>
+        <div class="pres-main">
+          <div class="ptitle">BAF complex mutations dysregulate enhancer landscapes in MRT and OCCC</div>
+          <div class="ploc">Esterel, Quebec, Canada</div>
+        </div>
+        <div class="yr">2018</div>
+      </div>
+        <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">07</div>
+            <div class="pres-main">
+              <div class="ptitle">Rapid Fire Talk — CEEHRC Meeting<span class="acc-caret">▾</span></div>
+              <div class="ploc">Esterel, Quebec, Canada</div>
+            </div>
+            <div class="yr">2018</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Siyun (Linda) Wang<sup>1</sup>, Yemin Wang<sup>2</sup>, Alireza Lorzadeh<sup>1</sup>, Michelle Moksa<sup>1</sup>, Annaick Carles<sup>1</sup>, Alireza Moussavi<sup>3</sup>, Misha Bilenky<sup>3</sup>, David Huntsman<sup>2</sup>, Martin Hirst<sup>1,3</sup></div>
+          <div class="abs-affil"><sup>1</sup>Department of Microbiology and Immunology, Michael Smith Laboratories, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>2</sup>Department of Pathology and Laboratory Medicine, University of British Columbia, Vancouver, BC, Canada &nbsp;·&nbsp; <sup>3</sup>Canada's Michael Smith Genome Sciences Centre, BC Cancer, Vancouver, BC, Canada</div>
+
+          <h4>Background</h4>
+          <p>Genetic mutations to members of the mSWI/SNF (BAF) complex are recurrent events in cancer and are thought to contribute to carcinogenesis. Cancer subtypes show remarkable specificity to BAF subunit loss (e.g. SMARCB1 in malignant rhabdoid tumour, MRT; ARID1A in ovarian clear cell carcinoma, OCCC; SMARCA4 in small cell carcinoma of the ovary, hypercalcemic type, SCCOHT). BAF complexes play important roles in transcriptional regulation, but the drivers of selection for specific subunit disruption in cancer subtypes is currently unknown.</p>
+
+          <h4>Methods</h4>
+          <p>To investigate the role of SMARCB1 and ARID1A in MRT and OCCC, we performed ATAC-seq, native ChIP-seq (H3K4me3, H3K4me1, H3K27ac, H3K27me3, H3K36me3, H3K9me3) for histone modification, whole-genome bisulfite and RNA-seq on MRT and OCCC isogenic cell line models: the MRT cell line G401 engineered to re-express SMARCB1 (G401-B1), and an OCCC line engineered with a biallelic loss of ARID1A (AC14).</p>
+
+          <h4>Results</h4>
+          <p>In our MRT model we identified 3269 and 2398 open chromatin regions in the presence and absence of SMARCB1 respectively, of which 1624 (49.7%) were found only in the presence of SMARCB1. Moreover, we identified an increase in the number of active enhancers, as defined by the presence of H3K27ac and H3K4me1, in the presence of SMARCB1. We observed CpGs within G401 unique enhancers to be hypomethylated, whereas G401-B1 unique enhancers were hypermethylated. Lhx2, ERRA, FOXO1 and SMAD3 are the most significantly enriched binding elements in the SMARCB1-specific enhancers, and gene enrichment analysis of transcripts up-regulated in G401-B1 cells compared with G401 showed enrichment in genes implicated in cell morphogenesis and differentiation.</p>
+          <p>In contrast, loss of ARID1A did not result in a global change of chromatin accessibility, with equivalent gains and losses of open chromatin regions observed in the presence and absence of ARID1A. Instead, ARID1A loss altered chromatin accessibility in a context-specific manner, largely at active enhancers (H3K27ac-marked) but not primed enhancers (H3K4me1-marked). ARID1A loss was also associated with a decrease in the number of super-enhancers, and motif analysis of ARID1A-dependent super-enhancers revealed enrichments for ATF3, AP-1, BATF and Jun-AP1 motifs, as well as tissue-specific transcription factors such as RUNX, MafK and Bach2.</p>
+
+          <h4>Conclusion</h4>
+          <p>Our analysis revealed that SMARCB1 and ARID1A loss is associated with subunit-specific genome-wide chromatin dysfunction leading to distinct enhancer alterations and differential gene expression.</p>
+        </div>
+      </details>
+      <div class="pres">
+        <div class="pres-num">08</div>
+        <div class="pres-main">
+          <div class="ptitle">Consequence of SWI/SNF complex members dysregulation in MRT and OCCC</div>
+          <div class="ploc">Whistler, BC, Canada</div>
+        </div>
+        <div class="yr">2017</div>
+      </div>
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">09</div>
+            <div class="pres-main">
+              <div class="ptitle">Optimizing drug release: bilayer-to-hexagonal phase transition of XTC2/DSPS lipid system<span class="acc-caret">▾</span></div>
+              <div class="ploc">Biophysical Society 58th Annual Meeting, San Francisco, CA, USA</div>
+            </div>
+            <div class="yr">2014</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">S. (Linda) Wang, I. M. Hafez, J. Wang, M. Ashtari, D. P. Tieleman, P. R. Cullis, J. L. Thewalt</div>
+          <div class="abs-affil">Department of Molecular Biology and Biochemistry, Simon Fraser University; Department of Biochemistry and Molecular Biology, UBC; Department of Biological Sciences, University of Calgary</div>
+          <h4>Abstract</h4>
+          <p>The effectiveness of a macromolecular drug delivered in lipid nanoparticles (LNP) depends upon the biophysical properties of the delivery vehicle. Recent research has shown that the design of the cationic lipid component of LNPs improves the intracellular delivery of therapeutic siRNA. Even in these optimized LNPs, only 1% of the siRNA taken up by the cell via endocytosis is actually released into the cell cytosol. We proposed a mechanism of endosome disruption that relies on the formation of non-bilayer phases in the presence of anionic endosomal lipid and synthetic cationic lipids. A model system using prototypical anionic lipid 1,2-distearoyl(d70)-sn-glycero-3-[phospho-L-serine] (DSPS-d70) in 1:1 molar ratio to the cationic lipid DLin-KC2-DMA (XTC2) (pKa~6.7) was characterized by 2H and 31P NMR spectroscopy. Through spectral analysis, we determined that at physiological pH (~8.4) the XTC2/DSPS system exhibits a stable gel phase for temperatures below 45°C while an isotropic signal emerges at higher temperatures — no inverted hexagonal (HII) phase is observed. At low pH (~4.75), the XTC2/DSPS system is principally in a bilayer gel phase at low temperatures with a non-bilayer HII phase predominating at higher temperatures. The transition from gel to HII phase is dependent on salt concentration and is most evident in the range of 15-25°C for 0.25M [Na+], 20-30°C for 0.5M [Na+] and 35-45°C for 1M [Na+]. Through depaking the spectra, order parameter profiles SCD have been obtained and compared for DSPS-d70 chains in bilayer and HII phases. These will be useful for computational simulation and eventually to design in vivo animal model experiments.</p>
+        </div>
+      </details>
+            <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">10</div>
+            <div class="pres-main">
+              <div class="ptitle">Modelling of the Interaction between Cationic Lipid DLin-KC2-DMA (XTC2) and Anionic Lipid Distearoylphosphatidylserine (DSPS)<span class="acc-caret">▾</span></div>
+              <div class="ploc">Biophysical Society 58th Annual Meeting, San Francisco, CA, USA · Poster 3551-Pos Board B279</div>
+            </div>
+            <div class="yr">2014</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Mohammad Ashtari, D. Peter Tieleman, Linda Wang, Jenifer Thewalt, Peter R. Cullis</div>
+          <div class="abs-affil">University of Calgary, Calgary, AB, Canada; Simon Fraser University, Vancouver, BC, Canada; University of British Columbia, Vancouver, BC, Canada</div>
+          <h4>Abstract</h4>
+          <p>Short pieces of double stranded small interfering RNA (siRNA) could be used as a potential drug to cure cancer by binding to cancer gene's messenger RNA. However, the siRNA is not stable in the blood stream, and tends not to penetrate target cell membrane. So, it must be encapsulated in a lipid nanoparticle. LNPs have been shown to be strong candidates for drug delivery [1]. Lipid</p>
+        </div>
+      </details>
+<details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">11</div>
+            <div class="pres-main">
+              <div class="ptitle">2H NMR Study of Functional Lipids in Membrane Structure for Therapeutic Drug Delivery<span class="acc-caret">▾</span></div>
+              <div class="ploc">USRA Poster Presentation, Simon Fraser University, Burnaby, BC, Canada · Feb 2014</div>
+            </div>
+            <div class="yr">2014</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Jason Wang, Siyun (Linda) Wang, Ismail Hafez, Pieter Cullis, Peter Tieleman, Drew Bennett, Mohammad Ashtari, Jenifer Thewalt*</div>
+          <div class="abs-affil">Department of Physics, Simon Fraser University; Department of Molecular Biology and Biochemistry, Simon Fraser University</div>
+          <h4>Abstract</h4>
+          <p>The effectiveness of a pharmaceutical drug is largely dependent upon the biochemical and biophysical properties of its delivery vehicle. An emerging and promising therapeutic drug is the usage of small interfering RNA (siRNA) in the RNA interfering pathway; however, the delivery vehicle for siRNA must overcome the organism's immune system and environment while also having a controlled release mechanism. Recent research has offered improved drug efficacy with the development of the lipid nanoparticle (LNP) delivery system but only a mere 1% of the therapeutic siRNA reaches its intracellular destination. In order to improve this LNP delivery system a better understanding of the delivery mechanism and the biophysical and biochemical properties of the cationic lipid need to be investigated.</p>
+          <p>Our current study focuses on the cationic lipid DLin-KC2-DMA (XTC2) with a pKa ~ 6.8 in a model membrane with the anionic lipid 1, 2-distearoyl-(d70)-sn-glycero-3-phosphor-L-serine (DSPS-d70). The characterization of the XTC2/DSPS-d70 system is investigated via 2H and 31P NMR spectroscopy. Through spectra analysis, it is determined that at low temperatures the XTC2/DSPS system is principally in a stable bilayer gel (Lβ) phase while a non-bilayer, inverted hexagonal (HII) phase is predominant at higher temperatures, and this transition temperature is shown to be dependent upon pH and Na+ salt concentration. Notably, at physiological pH (~ 7.4) the XTC2/DSPS system exhibits a stable gel phase for temperatures below 45°C before exhibiting isotropic behavior. At lower pH, a transition from gel to hexagonal II phase is observed to be between 15-25°C for 0.25M Na+ salt and at 25-35°C for 1M Na+ salt. Current computer simulations have investigated the lipid composition effect on the order parameter, SCD, to determine the lipid phase under specific hypothetical conditions. Future directions include investigating the phase behavior at 2M Na+ salt concentrations and in more acidic conditions.</p>
+        </div>
+      </details>
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">12</div>
+            <div class="pres-main">
+              <div class="ptitle">2-H NMR study of functional lipids in membrane structure for therapeutic drug delivery<span class="acc-caret">▾</span></div>
+              <div class="ploc">UBC Earth Science Building, Vancouver, BC, Canada</div>
+            </div>
+            <div class="yr">2013</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Siyun (Linda) Wang, Ismail Hafez, Pieter Cullis, Peter Tieleman, Drew Bennett, Mohammad Ashtari, Jenifer Thewalt*</div>
+          <div class="abs-affil">Department of Molecular Biology and Biochemistry, Simon Fraser University; Department of Biochemistry and Molecular Biology, UBC; Department of Biological Sciences, University of Calgary</div>
+          <h4>Abstract</h4>
+          <p>Cell membranes have been traditionally characterized as liquid crystalline bilayers. They help regulate permeability, serving as effective barriers to extracellular environment and impediments to drug delivery used in gene therapy and anti-cancer treatment. Recently developed lipid nanoparticles (LNPs) made of lipids complexed with small interfering RNA (siRNA) are promising in terms of transporting siRNA across the cell membrane. The LNPs shield and deliver the negatively charged siRNA into the cells via endocytosis.</p>
+          <p>In order to improve our understanding of LNP association with endosomal membranes, we study the phase behavior of the anionic lipid phosphatidylserine (PS) in model membranes. The effects of temperature and pH on the bilayer to hexagonal phase transition are studied using chain-perdeuterated PS. Structural and motional information is obtained by measuring the 2-H NMR spectral width and lineshape. These measurements will be used for computational LNP simulations and for the design of in vivo animal model experiments.</p>
+        </div>
+      </details>
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">13</div>
+            <div class="pres-main">
+              <div class="ptitle">Solid-state deuterium NMR study into colloidal suspension of MFT from Athabasca oil sands<span class="acc-caret">▾</span></div>
+              <div class="ploc">Department of Chemistry and Biochemistry Symposium, University of Lethbridge</div>
+            </div>
+            <div class="yr">2010</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Siyun (Linda) Wang, Alex Borisov, Paul Hazendonk*, R.J. Mikula, B. Demko</div>
+          <div class="abs-affil">Department of Chemistry and Biochemistry, University of Lethbridge, Lethbridge, Alberta, Canada</div>
+
+          <h4>Background</h4>
+          <p>The Athabasca's oil sands are an ever growing contributor to the world oil supply from the second-largest proven oil reserve next to Saudi Arabia. During the oil extraction process, tailings (a mixture of about 40% water, fine silts, left-over bitumen, salts and soluble organic compounds) are produced. By law, the Alberta government is requiring that these ponds must be reclaimed before the land can be reused.</p>
+          <p>The particles in mature fine tailings (MFT) are on average smaller than 40 μm in diameter and remain suspended in solution indefinitely. The nature of stability of these colloids is not well understood; however, they are known to remain stable for decades. Research methodologies into the chemistry of these colloids need to be advanced in order to develop effective reclamation methods.</p>
+          <h4>Methods</h4>
+          <p>Solid-state <sup>2</sup>H NMR spectroscopy was applied to characterize the colloidal suspension of mature fine tailings (MFT) from the Athabasca oil sands. Spectral line shapes and relaxation behaviour were measured to probe the molecular-level dynamics and organization of the suspended organic and mineral components.</p>
+          <h4>Results</h4>
+          <p>The deuterium NMR measurements provided insight into the motional state and local ordering of the colloidal particles, helping to rationalize the long-term kinetic stability of MFT suspensions and informing potential strategies for accelerated tailings reclamation.</p>
+        </div>
+      </details>
+
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">14</div>
+            <div class="pres-main">
+              <div class="ptitle">Computational Evaluation of Noncovalent Interactions of Natural Nucleobases and Amino Acids<span class="acc-caret">▾</span></div>
+              <div class="ploc">The 24th Western Canadian Undergraduate Chemistry Conference (WCUCC), Lethbridge, AB</div>
+            </div>
+            <div class="yr">2010</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Siyun (Linda) Wang, Stacey D. Wetmore*</div>
+          <div class="abs-affil">Department of Chemistry and Biochemistry, University of Lethbridge, Lethbridge, Alberta, Canada</div>
+        </div>
+      </details>
+
+      <details class="talk-acc">
+        <summary>
+          <div class="pres">
+            <div class="pres-num">15</div>
+            <div class="pres-main">
+              <div class="ptitle">Computational study of noncovalent interactions<span class="acc-caret">▾</span></div>
+              <div class="ploc">Chinook Symposium for Chemistry and Biochemistry, University of Lethbridge</div>
+            </div>
+            <div class="yr">2009</div>
+          </div>
+        </summary>
+        <div class="acc-body">
+          <div class="abs-authors">Siyun (Linda) Wang, Stacey D. Wetmore*</div>
+          <div class="abs-affil">Department of Chemistry and Biochemistry, University of Lethbridge, Lethbridge, Alberta, Canada</div>
+
+          <h4>Background</h4>
+          <p>Noncovalent interactions play a fundamental role in determining the structure and function of biological macromolecules, including the stacking and hydrogen-bonding interactions that stabilize nucleic acid structure and mediate protein–DNA recognition.</p>
+          <h4>Methods</h4>
+          <p>Computational approaches — including quantum chemical methods — were used to characterize the energetics and geometries of representative noncovalent interactions in biological model systems, with particular attention to π-stacking and hydrogen-bonding contacts.</p>
+          <h4>Results</h4>
+          <p>The study quantified the strength and orientation dependence of these interactions, providing a foundation for understanding how noncovalent contacts govern macromolecular structure and recognition in biological systems.</p>
+        </div>
+      </details>
+
+      <div class="pres placeholder">
+        <div class="pres-num">16</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">17</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">18</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">19</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">20</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">21</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">22</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">23</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+      <div class="pres placeholder">
+        <div class="pres-num">24</div>
+        <div class="pres-main">
+          <div class="ptitle">Abstract to be added</div>
+          <div class="ploc">To be announced</div>
+        </div>
+        <div class="yr">TBD</div>
+      </div>
+
+    </div></section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="page" id="skills">
+    <div class="page-inner">
+      <span class="kicker">Capabilities</span>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-box">
+          <h3>Wet Lab</h3>
+          <ul>
+            <li>ATAC-seq / ChIP-seq</li>
+            <li>10X Genomics scATAC-seq</li>
+            <li>CRISPR/Cas9 genome editing</li>
+            <li>Strong cell culture skills &amp; solid molecular biology foundation</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Computational</h3>
+          <ul>
+            <li>Python &amp; data science</li>
+            <li>Multi-omics integration</li>
+            <li>Epigenomic/ transcriptomic analysis</li>
+            <li>Statistical modeling</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Other</h3>
+          <ul>
+            <li>Biosafety operations</li>
+            <li>Scientific data management</li>
+            <li>Academic paper writing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="page" id="education">
+    <div class="page-inner">
+      <span class="kicker">Background</span>
+      <h2>Education</h2>
+      <div class="edu">
+        <div>
+          <div class="inst">University of British Columbia (UBC)</div>
+          <div class="deg">M.Sc. Microbiology and Immunology</div>
+        </div>
+        <div class="yr">2025</div>
+      </div>
+      <div class="edu">
+        <div>
+          <div class="inst">Simon Fraser University (SFU)</div>
+          <div class="deg">M.Sc. Molecular Biology and Biochemistry</div>
+        </div>
+        <div class="yr">2014</div>
+      </div>
+      <div class="edu">
+        <div>
+          <div class="inst">University of Lethbridge</div>
+          <div class="deg">B.Sc. Biochemistry</div>
+        </div>
+        <div class="yr">2011</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEMBERSHIPS & SERVICE ================= -->
+  <section class="page" id="service">
+    <div class="page-inner">
+      <span class="kicker">Engagement</span>
+      <h2>Membership &amp; Certificates</h2>
+      <div class="mem-group">
+        <h3>Professional Memberships</h3>
+        <ul>
+          <li>American Association for Cancer Research (AACR)</li>
+          <li>American Association of Immunologists (AAI)</li>
+          <li>American Society of Gene &amp; Cell Therapy (ASGCT) <span class="sub">— Associate Member</span></li>
+          <li>American Society of Clinical Oncology (ASCO) <span class="sub">— Student Member</span></li>
+          <li>Human Cell Atlas (HCA) <span class="sub">— Member</span></li>
+          <li>Biophysical Society</li>
+          <li>International Society for Stem Cell Research (ISSCR)</li>
+        </ul>
+      </div>
+      <div class="mem-group">
+        <h3>Peer Review</h3>
+        <ul>
+          <li>Elsevier Peer Reviewer</li>
+        </ul>
+      </div>
+      <div class="mem-group">
+        <h3>Certificates</h3>
+        <div class="cert-grid">
+          <div class="gal-card cert-card" data-img="gallery/cert-biosafety.jpg" data-cap="Biosafety for Permit Holders · UBC Safety &amp; Risk Services · 2022">
+            <div class="gal-img"><img src="gallery/cert-biosafety.jpg" alt="Biosafety certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Biosafety for Permit Holders</div><div class="gal-s">UBC Safety &amp; Risk Services · 2022</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-chemical-safety.jpg" data-cap="Chemical Safety · UBC Safety &amp; Risk Services · 2022">
+            <div class="gal-img"><img src="gallery/cert-chemical-safety.jpg" alt="Chemical safety certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Chemical Safety</div><div class="gal-s">UBC Safety &amp; Risk Services · 2022</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-whmis.jpg" data-cap="WHMIS (Workplace Hazardous Materials Information System) · UBC · 2022">
+            <div class="gal-img"><img src="gallery/cert-whmis.jpg" alt="WHMIS certificate"></div>
+            <div class="gal-cap"><div class="gal-t">WHMIS</div><div class="gal-s">UBC Safety &amp; Risk Services · 2022</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-ethics-tcps2.jpg" data-cap="TCPS 2: Research Ethics (CORE 2022) · Panel on Research Ethics · 2022">
+            <div class="gal-img"><img src="gallery/cert-ethics-tcps2.jpg" alt="Research ethics certificate"></div>
+            <div class="gal-cap"><div class="gal-t">TCPS 2: Research Ethics</div><div class="gal-s">Panel on Research Ethics · 2022</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-rodent-mouse.jpg" data-cap="Introduction to Working with Rodents in Research — Mouse · UBC Animal Care Services · 2025">
+            <div class="gal-img"><img src="gallery/cert-rodent-mouse.jpg" alt="Rodent research certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Working with Rodents — Mouse</div><div class="gal-s">UBC Animal Care Services · 2025</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-elsevier-peer-review.jpg" data-cap="Certified Peer Reviewer — Certificate of Excellence · Elsevier Researcher Academy · 2025">
+            <div class="gal-img"><img src="gallery/cert-elsevier-peer-review.jpg" alt="Elsevier peer review certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Certified Peer Reviewer</div><div class="gal-s">Elsevier Researcher Academy · 2025</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-asgct.jpg" data-cap="Certificate of Membership · American Society of Gene &amp; Cell Therapy (ASGCT) · Valid through 2025">
+            <div class="gal-img"><img src="gallery/cert-asgct.jpg" alt="ASGCT membership certificate"></div>
+            <div class="gal-cap"><div class="gal-t">ASGCT Membership Certificate</div><div class="gal-s">American Society of Gene &amp; Cell Therapy · 2025</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-terry-fox-2018.jpg" data-cap="Certificate of Achievement — Excellence in Poster Presentation · Terry Fox Research Institute (BC Node Research Day / BC Cancer Summit) · 23 Nov 2018">
+            <div class="gal-img"><img src="gallery/cert-terry-fox-2018.jpg" alt="Terry Fox Research Institute poster award certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Excellence in Poster Presentation</div><div class="gal-s">Terry Fox Research Institute · BC Node Research Day · 2018</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-cseq2021.jpg" data-cap="Certificate of Attendance — Cell Symposia Express: 20 Years of the Human Genome: From Sequence to Substance · Elsevier · 2021">
+            <div class="gal-img"><img src="gallery/cert-cseq2021.jpg" alt="Cell Symposia Express 2021 attendance certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Cell Symposia Express: 20 Years of the Human Genome</div><div class="gal-s">Elsevier · Certificate of Attendance · 2021</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/cert-isw-2017.jpg" data-cap="Certificate of Completion — Instructional Skills Workshop (ISW) · 24-hour workshop · UBC Centre for Teaching, Learning and Technology · October 2017">
+            <div class="gal-img"><img src="gallery/cert-isw-2017.jpg" alt="UBC Instructional Skills Workshop completion certificate"></div>
+            <div class="gal-cap"><div class="gal-t">Instructional Skills Workshop (ISW)</div><div class="gal-s">UBC Centre for Teaching, Learning and Technology · 2017</div></div>
+          </div>
+          <div class="gal-card cert-card" data-img="gallery/volunteer-terry-fox-2018.jpg" data-cap="Volunteering — Terry Fox Run 2018 · Start line at Stanley Park, Vancouver · TFRI team photo (Sep 16, 2018)">
+            <div class="gal-img"><img src="gallery/volunteer-terry-fox-2018.jpg" alt="Terry Fox Run 2018 Stanley Park volunteer team photo"></div>
+            <div class="gal-cap"><div class="gal-t">Terry Fox Run — Stanley Park</div><div class="gal-s">Volunteering · TFRI Team · 2018</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NAV ================= -->
+  <div class="brand" id="brand">Siyun Wang — Portfolio</div>
+
+  <div class="visit-count">
+    <span class="visit-dot"></span>
+    <span class="visit-label">Page visits</span>
+    <img class="visit-img" src="https://hits.sh/v3.siyun-portfolio.app.workbuddy.host.v3.svg" alt="page visit count">
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lb-close" id="lbClose">×</span>
+    <img id="lbImg" src="" alt="Enlarged image">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+<script>
+(function () {
+  var brand = document.getElementById('brand');
+
+  /* 目录点击 → 平滑滚动到对应板块 */
+  Array.prototype.forEach.call(document.querySelectorAll('.ol-item'), function (item) {
+    item.addEventListener('click', function () {
+      var target = item.getAttribute('data-target');
+      var el = document.getElementById(target);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* brand 点击 → 回到顶部 */
+  brand.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Lightbox for gallery images */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbClose = document.getElementById('lbClose');
+  Array.prototype.forEach.call(document.querySelectorAll('.gal-card'), function (c) {
+    c.addEventListener('click', function (e) {
+      // 点击摘要下拉区域不触发 lightbox
+      if (e.target.closest && e.target.closest('details')) return;
+      // 组合卡片里点击合影，单独放大合影
+      var fig = e.target.closest ? e.target.closest('.combo-fig img') : null;
+      if (fig && fig.getAttribute('data-img')) {
+        e.stopPropagation();
+        lbImg.src = fig.getAttribute('data-img');
+        lbCap.textContent = fig.getAttribute('data-cap') || '';
+        lb.classList.add('open');
+        return;
+      }
+      lbImg.src = c.getAttribute('data-img');
+      lbCap.textContent = c.getAttribute('data-cap') || '';
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target !== lbImg) lb.classList.remove('open');
+  });
+  lbClose.addEventListener('click', function () { lb.classList.remove('open'); });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.classList.contains('open') && e.key === 'Escape') lb.classList.remove('open');
+  });
+})();
+
+</script>
+</body>
+</html>
